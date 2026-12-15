@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1120" viewBox="0 0 960 1120" role="img" aria-labelledby="title desc">
+<title id="title">PPTango 使用流程</title>
+<desc id="desc">提供大纲与逐页内容，等待制作，核查与人工调整，敲定最终版，选择效果优先或自由度优先，导出 PPTX。蓝色节点需要用户参与。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#94a3b8"/></marker></defs>
+<style>text{font-family:'Microsoft YaHei','Noto Sans SC',sans-serif}.heading{font-size:34px;font-weight:700;fill:#172033}.label{font-size:25px;font-weight:700}.detail{font-size:18px}.user{fill:#eff6ff;stroke:#2563eb;stroke-width:2}.auto{fill:#f8fafc;stroke:#cbd5e1;stroke-width:2}.line{fill:none;stroke:#94a3b8;stroke-width:2;marker-end:url(#arrow)}</style>
+<rect width="960" height="1120" fill="white"/>
+<text x="70" y="75" class="heading">PPTango 使用指南</text>
+<circle cx="78" cy="112" r="6" fill="#2563eb"/><text x="95" y="119" class="detail" fill="#64748b">蓝色节点，需要你出手</text>
+<rect x="220" y="165" width="520" height="80" rx="16" class="user"/>
+<text x="480.0" y="214.0" text-anchor="middle" class="label" fill="#1d4ed8">提供大纲与逐页内容</text>
+<path d="M480 245 V285" class="line"/>
+<rect x="220" y="290" width="520" height="100" rx="16" class="auto"/>
+<text x="480.0" y="328" text-anchor="middle" class="label" fill="#172033">Just wait…</text>
+<text x="480.0" y="360" text-anchor="middle" class="detail" fill="#64748b">轮到 AI 干活了</text>
+<path d="M480 390 V430" class="line"/>
+<rect x="220" y="435" width="520" height="100" rx="16" class="user"/>
+<text x="480.0" y="473" text-anchor="middle" class="label" fill="#1d4ed8">核查与人工调整</text>
+<text x="480.0" y="505" text-anchor="middle" class="detail" fill="#64748b">考验你逻辑和审美的时候到了</text>
+<path d="M740 485 H825 V340 H746" class="line"/>
+<text x="842" y="417" class="detail" fill="#64748b">再改改</text>
+<path d="M480 535 V575" class="line"/>
+<rect x="220" y="580" width="520" height="80" rx="16" class="user"/>
+<text x="480.0" y="629.0" text-anchor="middle" class="label" fill="#1d4ed8">敲定最终版</text>
+<path d="M480 660 V700" class="line"/>
+<rect x="220" y="705" width="520" height="80" rx="16" class="user"/>
+<text x="480.0" y="754.0" text-anchor="middle" class="label" fill="#1d4ed8">选择导出方式</text>
+<path d="M480 785 V820 H265 V850" class="line"/>
+<path d="M480 820 H695 V850" class="line"/>
+<rect x="60" y="855" width="410" height="100" rx="16" class="auto"/>
+<text x="265.0" y="892" text-anchor="middle" class="label" fill="#172033">效果优先</text>
+<text x="265" y="925" text-anchor="middle" class="detail" fill="#64748b">逐节点图片分页，优先还原画面</text>
+<rect x="490" y="855" width="410" height="100" rx="16" class="auto"/>
+<text x="695.0" y="892" text-anchor="middle" class="label" fill="#172033">自由度优先</text>
+<text x="695" y="925" text-anchor="middle" class="detail" fill="#64748b">逐节点分页，文字与图形可直接编辑</text>
+<path d="M265 955 V980 H695 V955 M480 980 V1000" fill="none" stroke="#94a3b8" stroke-width="2"/>
+<path d="M480 990 V1005" class="line"/>
+<rect x="220" y="1010" width="520" height="70" rx="16" class="auto"/>
+<text x="480.0" y="1054.0" text-anchor="middle" class="label" fill="#172033">导出 PPTX</text>
+</svg>
