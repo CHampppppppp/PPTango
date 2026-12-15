@@ -19,6 +19,8 @@ article{min-width:0;background:white;overflow:hidden;border:1px solid #e6e2dd;bo
 .art img{width:63%;height:89%;position:absolute;object-fit:contain;transition:transform .4s}
 .art:hover img{transform:translateY(-4px) rotate(2deg)}.sea{background:#dfede6}.night{background:#332745}
 .art span{position:absolute;top:18px;left:19px;font-weight:700;font-size:15px}.night span{color:#e5dfeb}
+.art.audit{background:#030303}.art.audit img{width:100%;height:100%;object-fit:cover;object-position:right center}
+.art.audit:hover img{transform:scale(1.03)}.audit span{color:#ff9955;z-index:1}
 .clock{position:absolute;width:48%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#eee5fc 0 0.9deg,transparent 0.9deg 6deg);border:8px solid #f8f3fc;box-shadow:0 10px 30px #1f152c55,inset 0 0 0 7px #332745}
 .clock:before,.clock:after{content:"";position:absolute;border-radius:50%;display:grid;place-items:center}
 .clock:before{inset:12%;background:radial-gradient(circle closest-side,#332745 72%,transparent 73%),conic-gradient(#cefa74 0 150deg,transparent 150deg);box-shadow:0 0 0 6px #332745}
@@ -37,11 +39,11 @@ details p{font-size:14px;margin:12px 0}footer{font-size:14px;color:#5d5752;line-
 <header><h1>讲到哪，<em>动到哪。</em></h1>
 <p>选一场演示，按 <kbd>←</kbd> <kbd>→</kbd> 控制讲述节奏。试过以后，带走源码或 PowerPoint。</p></header>
 <section>
-<article><a class="art" href="./slides/" aria-label="播放多出来的 80 元"><span>01</span><img src="./slides/art/agent.png" alt="拿着放大镜核对账单的机器人"></a>
-<div class="body"><div class="row">技术分享 <span>5 页 · 14 步</span></div><h2>多出来的 80 元</h2><p>一笔订单为什么被算了两次？跟着 AI Agent 查表、去重，再算一遍。</p>
+<article><a class="art audit" href="./slides/" aria-label="播放多出来的 80 元"><span>01</span><img src="./slides/art/audit-open.png" alt="机器人用放大镜查看收据"></a>
+<div class="body"><div class="row">AI Agent 发布会演示 <span>5 页 · 14 步</span></div><h2>多出来的 80 元</h2><p>三张表加起来是 680 元，收款只有 600 元。你能比 Agent 更快找到问题吗？</p>
 <a class="play" href="./slides/">开始演示 <span>→</span></a>
 <div class="tools"><a href="./slides/show.pptx" download>图片版 ↓</a><a href="./slides/edit.pptx" download>可编辑版 ↓</a><a href="https://github.com/CHampppppppp/PPTango/blob/main/pptango/assets/starter/slides.md">源码 ↗</a></div>
-<details><summary>复现提示词</summary><p>用 $pptango 讲 AI Agent 的工作方式。用六行订单解释 680 和 600 元的差异。依次高亮 A102、去重、演示伪代码、核对华东 250 元和华南 350 元。用拿放大镜的小机器人做封面，逐步写讲稿。</p><a href="./slides/#/presenter/1">打开讲者视图 ↗</a></details></div></article>
+<details><summary>复现提示词</summary><p>用 $pptango 做一场黑底橙光的 AI Agent 发布会演示。开场让机器人拿放大镜查小票，收尾让它举起核对过的小票。高亮并划掉重复的 A102，用圆环演示 6 行变 5 笔再按地区分组，最后用堆积条形图验算 250 + 350 = 600。固定行距、数字位置和图表基线，每次点击同步讲稿。</p><a href="./slides/#/presenter/1">打开讲者视图 ↗</a></details></div></article>
 <article><a class="art sea" href="./rain/" aria-label="播放一滴雨的城市旅行"><span>02</span><img src="./rain/art/rain.png" alt="雨水花园街区剖面"></a>
 <div class="body"><div class="row">科普演讲 <span>4 页 · 10 步</span></div><h2>一滴雨的城市旅行</h2><p>从屋顶走到街角，放大雨水花园的剖面，看看雨水还能去哪儿。</p>
 <a class="play" href="./rain/">开始演示 <span>→</span></a>
