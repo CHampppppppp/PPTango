@@ -15,10 +15,9 @@ test('rewrite only the notes body, preserve page numbers and literal text',()=>{
   setCue(doc,'A & B\n<real>')
   assert.equal(doc.documentElement.textContent,'A & B<real>17')
 })
-test('published stories have complete and correctly numbered cues',async()=>{
-  for(const [file,n] of [['slides.md',14],['classic.md',14],['rain.md',10],['focus.md',10]]){
-    const stages=await plan(file)
-    assert.equal(stages.length,n)
-    assert.ok(stages.every((s,i)=>s.number===i+1 && s.cue && !s.cue.includes('[click]')))
-  }
+test('the current presentation has one cue for every step',async()=>{
+  const stages=await plan('slides.md')
+  assert.ok(stages.length>0)
+  assert.ok(stages.every((s,i)=>s.number===i+1 && s.cue && !s.cue.includes('[click]')))
+  assert.equal(stages.length,stages.filter(s=>s.step===0).reduce((n,s)=>n+s.last+1,0))
 })

@@ -22,7 +22,7 @@
 
 ## 素材规划表
 
-使用[项目模板](../assets/starter/README.md)时，在项目根目录先运行 `npm run art -- suggest slides.md`，从每页主题、讲稿和点击点提取候选场景。筛掉直接用 HTML、表格或图表更合适的部分。按[清单样例](../assets/starter/art.json)填写资源名、共享风格、用途与约束。对同一场景的底图和可移动物体分别安排资源，保留同一光源和镜头。用 `LayeredScene` 的 `from`、`until` 控制图层，与 `$clicks` 对齐。
+使用[项目模板](../assets/starter/README.md)时，在项目根目录先运行 `npm run art -- suggest slides.md`，从每页主题、讲稿和点击点提取候选场景。筛掉直接用 HTML、表格或图表更合适的部分。在[素材清单](../assets/starter/art.json)中填写资源名、共享风格、用途与约束。对同一场景的底图和可移动物体分别安排资源，保留同一光源和镜头。用 `LayeredScene` 的 `from`、`until` 控制图层，与 `$clicks` 对齐。
 
 执行 `npm run art -- plan`，只对待办清单使用已获授权的图像工具。请求中仅传必要的提示词和参考图。核对输出后导入 PNG，运行检查并目视复核边缘与不应出现的文字。脚本处理本地计划、指纹、尺寸和透明度，实际生成由会话工具完成。无工具时复用获准的素材或绘制具有解释作用的原生图形，说明实际来源。
 

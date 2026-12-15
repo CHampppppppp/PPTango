@@ -1,11 +1,9 @@
-/* The examples use a 1200 × 675 canvas. Namespaced to avoid changing other layouts. */
+/* The starter uses a 1200 × 675 canvas. */
 .slidev-layout.story {
   --paper:#faf5e9;--ink:#24211d;--accent:#bc440e;--rule:#d9d0c1;--tint:#f5e2ce;--contrast:#fff;
   background:var(--paper);color:var(--ink);padding:58px 72px;position:relative;
   font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
 }
-.slidev-layout.story.rain{--paper:#f1f6ed;--ink:#123834;--accent:#006f68;--rule:#b6d1c8;--tint:#d6e9e2}
-.slidev-layout.story.focus{--paper:#282139;--ink:#fcf8ef;--accent:#d1fb77;--rule:#665777;--tint:#413653;--contrast:#282139}
 .story h1{font-size:54px;line-height:1.22;font-weight:750;margin:36px 0 0;letter-spacing:-1.4px}
 .story .lead{font-size:25px;margin:19px 0 0;max-width:890px}
 .story p{line-height:1.55;margin:0;opacity:1}

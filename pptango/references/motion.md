@@ -30,7 +30,11 @@
 - 连续图像保持相同画幅、锚点、主体大小与光照。相同主体的相同像素尽量不改；新增边框、气泡、齿轮用独立层。
 - 图层组合与状态是两回事：减少动态效果时直接显示当前状态的稳定画面，仍允许切换所有信息阶段。
 
-具体应用见[文件工作区交互案例](workspace-demo.md)：保留左侧结构，右侧随讲述切换文件内容；适合把抽象交付格式讲成可点开的实例。
+讲解一组文件时，用 [FileWorkspace](../assets/starter/components/FileWorkspace.vue) 固定左侧目录，右侧随讲述展示当前文件。传入实际放映页码和按讲解顺序排列的文件。每个文件都要有对应的备注，页内点击次数等于文件数减一。复杂正文可以用作用域插槽读取 `file` 与 `step`。
+
+```vue
+<FileWorkspace :page-number="1" :step="$clicks" :files="[{path:'input.csv', content:'amount\n80'}, {path:'result.txt', content:'合计 80 元'}]" />
+```
 
 ## 状态和导航契约
 

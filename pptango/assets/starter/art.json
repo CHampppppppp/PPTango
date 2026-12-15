@@ -1,33 +1,4 @@
 {
   "styles": {},
-  "assets": {
-    "agent": {
-      "use": "classic.md · 账单核查",
-      "prompt": "An editorial miniature of a charismatic ivory enamel desktop robot accountant with a dark glass face and vivid persimmon orange joints, leaning close and holding a brass magnifying glass over a small curling paper receipt with a few abstract bands. Simple, bold, recognisable silhouette, premium matte papercraft and enamel textures, tactile macro detail, diffuse light from upper left, 3/4 view slightly from above. Isolated entire subject, centered with breathing room on all sides, square composition. True transparent background, no ground plane, no letters, no numbers, no logos, no watermark.",
-      "alpha": true,
-      "aspect": 1,
-      "minWidth": 800
-    },
-    "rain": {
-      "use": "rain.md · 雨水花园",
-      "prompt": "Isometric editorial scientific miniature, a single floating square slice of a compact modern city block with a tiny pale apartment building on the left, a sloping slate teal street descending to a lush blue-green rain garden with a small turquoise pool on the right, neatly cut away layers of porous soil at the bottom. Exquisite architectural paper relief, refined tactile edges, ivory, teal and eucalyptus palette, diffuse upper left light from a three-quarter elevated camera, legible large forms. Entire subject floats centered, generous clearance, square composition. True transparent background. No labels, no text, no arrows, no watermark, no icons.",
-      "alpha": true,
-      "aspect": 1,
-      "minWidth": 800
-    },
-    "audit-open": {
-      "minWidth": 1200,
-      "alpha": false,
-      "prompt": "Re-stage the SAME original friendly tiny accountant robot supplied as a reference, in a widescreen 16:9 premium consumer tech launch photograph for a cinematic slide. This is one full-bleed photograph, not a graphic, absolutely no text. High-end product design art direction. ALL subject matter on the RIGHT half. LEFT 47 percent of the entire composition completely empty near-black negative space, matte black seamless background lapsing into warm dark graphite with the subtlest rust atmosphere only behind the robot at right. Very large, arresting extreme close-up THREE-QUARTER PORTRAIT of the reference ivory enamel robot, with the same silhouette, persimmon orange crest, circular ear discs, black glass visor, smiling glowing eyes. It now faces LEFT and a little toward the viewer. Crop at lower chest. Its oversized glossy head dominates the RIGHT side of the photo, orange rim glowing from behind against pure black. The top of head almost touches the top. The robot is inspecting a thin curved white paper receipt with three faint abstract line marks and one narrow tangerine stripe, through one circular brushed BRASS magnifying glass, the glass catching one clear highlight in front of its face. The glass and receipt are low and near x=65% of the image, inside the right half. The casing has lovely manufactured details, easeful curves, a beautiful cut line, subtle glazed ceramic and soft touch orange rubber texture. Luminous copper orange rim light, soft cool white large softbox reflections on the visor, deep inky black shadows, surreal tangible premium photorealistic physical maquette by a luxury industrial design studio on a black stage. Strong contrast and a polished, monumental simplicity, sharp micro details. No text, letters, numbers, watermark, graphic overlays, graphic decoration, particles, sparks or extra props. Black negative space on left is essential.",
-      "use": "slides.md · 对账开场，参考 agent.png",
-      "aspect": 1.77778
-    },
-    "audit-end": {
-      "minWidth": 1200,
-      "alpha": false,
-      "prompt": "Create the CLOSING shot of a premium technology launch in the exact same photoshoot as the supplied reference. Preserve the SAME original ivory-orange robot, proportions, cheerful luminous crescent eyes, orange head stripe, circular earphones, tiny tie, warm burnt orange rim lights, dark black glass face and photography style. 16:9 widescreen. This time, switch to a pulled-back, low-angle medium shot of the triumphant robot, front-facing, smiling and raising one fist in a celebratory gesture near its own head with the hand on the viewer's right. With the other hand it holds out a slightly curling white thermal till receipt, like it is showing you the answer. The paper has a single LARGE clear, vivid orange CHECK MARK symbol in the center, with just a few faint gray horizontal abstract short lines beneath the tick. No letters or numerals. No magnifying glass. Not a book. Tangible, beautiful real paper, slight bend. The victory shot. All of the robot including its hands and receipt MUST be in the RIGHT HALF of the photo. Center of its head at x=77%. Crop the robot at the hips. Head has a little clearance above. The background is pure black at the left, fading into a dramatic rich orange-amber backlight towards the bottom right behind the robot. Very subtle smooth gradient, no noise. Left 49% of the frame should be totally empty BLACK studio negative space. Dramatic glowing warm rim light along the edges of the robot. Beautiful subtle glints in orange and white enamel and soft white highlights on visor. No text of any kind, no typographic lettering, no numbers, no logos or watermark. Do not add scenery or supporting props. Clean, monumental, joyful end to a hero's journey.",
-      "use": "slides.md · 复核结尾，参考 audit-open.png",
-      "aspect": 1.77778
-    }
-  }
+  "assets": {}
 }

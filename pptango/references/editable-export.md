@@ -4,7 +4,9 @@
 
 ## 从定稿画面重建对象
 
-使用[项目模板](../assets/starter/README.md)时，`npm run export -- slides.md edit` 会重建可编辑的矩形表格和带工作簿的堆积条形图。示例用零值预留未揭示的行，使类别轴保持原位。图表外的合计文字需独立修改。给表格行添加 `data-pptango-strike` 可以把删除线保留在原生单元格中。[浅色示例](../assets/starter/classic.md)演示了 `AnimatedChart` 的单系列导出。
+使用[项目模板](../assets/starter/README.md)时，`npm run export -- slides.md edit` 会重建可编辑的矩形表格和带工作簿的水平条形图。[模板入口](../assets/starter/slides.md)演示了单系列导出。给表格行添加 `data-pptango-strike` 可以把删除线保留在原生单元格中。
+
+自定义堆积条形图时，在 `data-pptango-chart` 中提供 `series`、`max`、`stacks` 和 `colors`。分段矩阵每行之和等于该行总值，各列对应一个六位十六进制色值。用零值预留未揭示的数据行，保持类别轴稳定。图表外的合计文字需独立修改。
 
 表格和图表需要独占自己的矩形区域。对合并单元格、组合图、多轴或自定义图例，先选取适用的原生实现再检查。核对 `report.json` 中每页的文本框、表格、图表数和警告，打开 `compare.html` 核对版式。仅传入可用的 Windows Office 引擎时才有办公软件实渲染。
 
