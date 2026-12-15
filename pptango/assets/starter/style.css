@@ -1,0 +1,19 @@
+/* The examples use a 1200 × 675 canvas. Namespaced to avoid changing other layouts. */
+.slidev-layout.story {
+  --paper:#faf5e9;--ink:#24211d;--accent:#bc440e;--rule:#d9d0c1;--tint:#f5e2ce;--contrast:#fff;
+  background:var(--paper);color:var(--ink);padding:58px 72px;position:relative;
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+}
+.slidev-layout.story.rain{--paper:#f1f6ed;--ink:#123834;--accent:#006f68;--rule:#b6d1c8;--tint:#d6e9e2}
+.slidev-layout.story.focus{--paper:#282139;--ink:#fcf8ef;--accent:#d1fb77;--rule:#665777;--tint:#413653;--contrast:#282139}
+.story h1{font-size:54px;line-height:1.22;font-weight:750;margin:36px 0 0;letter-spacing:-1.4px}
+.story .lead{font-size:25px;margin:19px 0 0;max-width:890px}
+.story p{line-height:1.55;margin:0;opacity:1}
+.story .kicker{font-size:19px;font-weight:700;letter-spacing:2px;color:var(--accent)}
+.story .hero{margin-top:86px;max-width:520px}
+.story .hero h1{font-size:72px;line-height:1.22;letter-spacing:-3px;margin-bottom:26px}
+.slidev-layout.story .hero p{font-size:25px;max-width:486px;opacity:1;color:var(--ink)}
+.story .tagline{position:absolute;bottom:55px;left:72px;right:72px;font-size:19px;font-weight:600;color:var(--accent)}
+.story .enter{animation:pptango-enter .36s ease-out}
+@keyframes pptango-enter{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.story *{animation:none!important;transition:none!important}}

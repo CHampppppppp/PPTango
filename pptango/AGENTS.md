@@ -4,6 +4,7 @@
 维护可跨主题复用的演讲制作 skill，结合 Harbor 工程分享与 motorppt / whichBike 开题答辩，提炼叙事、字体、编辑式布局、内容密度、语义动画与生成素材工作流；不绑定原演讲的内容、署名或品牌。参考以当前开发服务器加载的源码为准，旧截图与导出仅作注明版本的历史证据。
 
 ## 目录
+- `assets/starter/` 是可复制的 Slidev 项目，包含组件、案例、生成素材、脚本和测试。不要收录 node_modules、构建目录、私有素材、测试输出或图像服务凭据。修改后在临时副本安装依赖并实测。
 - `SKILL.md`：调用入口及核心流程。
 - `LICENSE` 采用 MIT 许可。原演讲参考截图的使用范围见 `assets/reference/NOTICE.md`。
 - `agents/openai.yaml`：显示名称与默认调用提示。

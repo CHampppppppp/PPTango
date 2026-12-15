@@ -1,0 +1,19 @@
+{
+  "styles": {},
+  "assets": {
+    "agent": {
+      "use": "slides.md · 账单核查",
+      "prompt": "An editorial miniature of a charismatic ivory enamel desktop robot accountant with a dark glass face and vivid persimmon orange joints, leaning close and holding a brass magnifying glass over a small curling paper receipt with a few abstract bands. Simple, bold, recognisable silhouette, premium matte papercraft and enamel textures, tactile macro detail, diffuse light from upper left, 3/4 view slightly from above. Isolated entire subject, centered with breathing room on all sides, square composition. True transparent background, no ground plane, no letters, no numbers, no logos, no watermark.",
+      "alpha": true,
+      "aspect": 1,
+      "minWidth": 800
+    },
+    "rain": {
+      "use": "rain.md · 雨水花园",
+      "prompt": "Isometric editorial scientific miniature, a single floating square slice of a compact modern city block with a tiny pale apartment building on the left, a sloping slate teal street descending to a lush blue-green rain garden with a small turquoise pool on the right, neatly cut away layers of porous soil at the bottom. Exquisite architectural paper relief, refined tactile edges, ivory, teal and eucalyptus palette, diffuse upper left light from a three-quarter elevated camera, legible large forms. Entire subject floats centered, generous clearance, square composition. True transparent background. No labels, no text, no arrows, no watermark, no icons.",
+      "alpha": true,
+      "aspect": 1,
+      "minWidth": 800
+    }
+  }
+}

@@ -2,7 +2,13 @@
 
 [中文](README.md) · [Skill](pptango/SKILL.md) · [Slidev example](pptango/assets/workspace-demo/)
 
+**[Try the live gallery](https://champppppppp.github.io/PPTango/)** · [Starter project](pptango/assets/starter/) · [Animation components](pptango/assets/starter/components/)
+
 PPTango (PPT拍档) is a Codex skill for building presentations with CSS layouts, interactive Vue components, and Slidev’s native PPTX export. Each click pairs an animation with a line in your speaker notes.
+
+**Designed for ChatGPT. For the best experience, pair it with Codex.** Plan the narrative and generate illustrations in ChatGPT, then use Codex in a writable workspace with Node.js and a browser to preview and export. The examples include their artwork.
+
+Try [an AI agent reconciling sales](https://champppppppp.github.io/PPTango/slides/), [a raindrop crossing a city](https://champppppppp.github.io/PPTango/rain/), or [a concept timer launch](https://champppppppp.github.io/PPTango/focus/). Each story includes source, a reproduction prompt and two PPTX downloads in the gallery. Use the arrow keys in [presenter view](https://champppppppp.github.io/PPTango/slides/#/presenter/1) to see the current cue highlighted.
 
 ## Animate the explanation
 
@@ -45,14 +51,18 @@ Review the outline, rehearse in the browser, and edit the Slidev source. Image g
 
 Both PowerPoint options include notes and use one slide per meaningful state. The example has an initial view and seven clicks, producing eight slides. Continuous motion and interactive controls stay in Slidev.
 
-In a Slidev project with both export formats and the [Playwright dependency](https://sli.dev/guide/exporting) installed, choose the command for your preferred format.
+To run the starter, use Node.js 22.22 or later. Run `npm run dev` to rehearse. Use `show` or `edit` instead of `both` to export only one version.
 
 ```sh
-npx slidev export slides.md --format pptx --with-clicks --wait 500 --output show.pptx
-npx slidev export slides.md --format pptx-editable --with-clicks --wait 500 --output edit.pptx
+git clone https://github.com/CHampppppppp/PPTango.git
+cd PPTango/pptango/assets/starter
+npm ci
+npx playwright install chromium
+npm run check -- slides.md
+npm run export -- slides.md both
 ```
 
-We tested the example with Slidev 53.2.1. Both modes produced eight slides. The image export had eight distinct frames, and the editable export contained native text on every slide. Slidev repeated the source slide’s complete notes for each step. Split the notes at the click markers if you want one cue per exported slide.
+The starter extends [Slidev export](https://sli.dev/guide/exporting) with automatic cue splitting, integrity checks, native rectangular tables and single-series bar charts with embedded workbooks. All 68 pages across the six downloads were rendered in WPS. Add `--office=wps` or `--office=powerpoint` on Windows with the matching app installed for a side-by-side comparison. Otherwise the report contains browser captures and structural checks.
 
 Review the log for elements that fell back to images. The skill covers [editable export](pptango/references/editable-export.md) and [verification](pptango/references/quality.md) in your project.
 

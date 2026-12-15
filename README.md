@@ -2,9 +2,21 @@
 
 **用网页前端讲故事，原生支持导出 PPTX。**
 
+**[在线体验三场演示](https://champppppppp.github.io/PPTango/)**　·　[可运行模板](pptango/assets/starter/)　·　[八个动画组件](pptango/assets/starter/README.md)　·　[English](README.en.md)
+
 PPTango 是一个 Codex 技能。用 CSS 设计版式，用 Vue 把案例做成可交互的场景，再用 Slidev 把动画、讲稿和每一次点击编排在一起。在浏览器里试讲，定稿后直接导出带备注的 PowerPoint。
 
-[English](README.en.md) · [制作流程](pptango/workflow.png) · [技能源码](pptango/SKILL.md) · [交互示例](pptango/references/workspace-demo.md)
+> **PPTango 优先适配 ChatGPT，配合 Codex 体验最佳。** 推荐在 ChatGPT 中梳理故事和生成插画，用 Codex 操作项目、预览与导出。完整流程需要可读写的工作区、Node.js、浏览器和图像生成工具。已有插画的案例可直接运行。
+
+## 先试讲，再看源码
+
+| 在线演示 | 试着按 → | 下载带逐步讲稿的 PPTX |
+| --- | --- | --- |
+| [多出来的 80 元](https://champppppppp.github.io/PPTango/slides/) | 高亮重复订单、检查伪代码、逐步汇总 | [图片版](https://champppppppp.github.io/PPTango/slides/show.pptx) · [可编辑版](https://champppppppp.github.io/PPTango/slides/edit.pptx) |
+| [一滴雨的城市旅行](https://champppppppp.github.io/PPTango/rain/) | 跟着雨滴从街区放大到土壤剖面 | [图片版](https://champppppppp.github.io/PPTango/rain/show.pptx) · [可编辑版](https://champppppppp.github.io/PPTango/rain/edit.pptx) |
+| [留白，给专注留一格](https://champppppppp.github.io/PPTango/focus/) | 转动虚构产品的矢量计时表盘 | [图片版](https://champppppppp.github.io/PPTango/focus/show.pptx) · [可编辑版](https://champppppppp.github.io/PPTango/focus/edit.pptx) |
+
+[打开讲者视图](https://champppppppp.github.io/PPTango/slides/#/presenter/1)，试试前进和回退。备注中的 `[click]` 会让讲者视图自动滚动到当前段落，导出时用同一组标记为每页分配讲稿。
 
 ## 动画驱动讲解，讲到哪，动到哪
 
@@ -40,7 +52,20 @@ npx skills add CHampppppppp/PPTango --skill pptango -a codex -p
 最后对比去重前后的金额。把每次点击前要说的话写进备注，做好后给我本地预览。
 ```
 
-确认大纲后，PPTango 会指导 Codex 搭建或修改 Slidev 项目。你可以在浏览器里试讲、改源码，再决定如何交付。插画生成、浏览器检查和文件导出需要运行环境提供对应工具。
+确认大纲后，PPTango 会指导 Codex 搭建或修改 Slidev 项目。你可以在浏览器里试讲、改源码，再决定如何交付。[制作流程](pptango/workflow.png) · [技能源码](pptango/SKILL.md)
+
+## 直接运行模板
+
+本地准备 Node.js 22.22 或更高版本。在新目录运行以下命令。预览时用方向键推进，启动其他示例时把入口换成 `rain.md` 或 `focus.md`。
+
+```sh
+git clone https://github.com/CHampppppppp/PPTango.git
+cd PPTango/pptango/assets/starter
+npm ci
+npm run dev
+```
+
+模板提供分层场景、筛选、前后对比、局部放大、分步揭晓、流程、代码讲解与动画图表。[完整用法](pptango/assets/starter/README.md) 包含配图规划、透明度检查、缓存恢复、讲稿校验和 Windows 渲染对照。
 
 ## 从网页原生导出 PPTX
 
@@ -52,14 +77,15 @@ npx skills add CHampppppppp/PPTango --skill pptango -a codex -p
 
 两种 PPTX 都用翻页重现分步讲解。一页有初始画面和七次有效点击，导出后就是八页。连续运动和网页交互留在 Slidev 里。
 
-在支持这两种格式的 Slidev 项目里，安装好 [Playwright 导出依赖](https://sli.dev/guide/exporting)后，按用途选择一条命令。
+在模板目录另开一个终端，安装 Chromium 并导出。将 `both` 换为 `show` 或 `edit` 可以只做一个版本。
 
 ```sh
-npx slidev export slides.md --format pptx --with-clicks --wait 500 --output show.pptx
-npx slidev export slides.md --format pptx-editable --with-clicks --wait 500 --output edit.pptx
+npx playwright install chromium
+npm run check -- slides.md
+npm run export -- slides.md both
 ```
 
-用 Slidev 53.2.1 实测本仓库示例，两种格式都导出 8 页。图片版有 8 张不同的画面，可编辑版每页都有原生文本。直接导出时，每个阶段会带上源页的完整备注。要让每一页只显示当下的讲稿，需要再按点击标记拆分备注。
+在 [Slidev 原生导出](https://sli.dev/guide/exporting)基础上，模板脚本自动拆分备注、校验页面与资源，并在可编辑版中重建普通 HTML 表格和模板条形图。三个案例共 34 步，两种格式共 68 页均已用 WPS 渲染检查。查账案例的可编辑版含 3 页原生表格、3 页带工作簿的原生图表。
 
 复杂的网页元素可能保留为图片。交付前检查导出日志、逐页备注和需要修改的对象。详见[可编辑导出](pptango/references/editable-export.md)和[验收清单](pptango/references/quality.md)。
 

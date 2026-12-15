@@ -1,4 +1,4 @@
 interface:
   display_name: "PPTango · PPT拍档"
-  short_description: "用网页前端讲故事，动画驱动讲解，自动生成插画，原生支持导出 PPTX。"
+  short_description: "优先适配 ChatGPT。用网页前端讲故事，自动配图，动画与讲稿同步，原生支持导出 PPTX。"
   default_prompt: "用 $pptango 把我的材料做成一场网页演示。先确认逐页大纲，用 Slidev、Vue 和 CSS 设计画面，自动生成主题插画，把每次点击和讲稿对齐。给我本地预览，定稿后让我选择图片式或可编辑 PPTX。"
