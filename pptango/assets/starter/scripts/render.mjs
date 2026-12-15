@@ -53,6 +53,7 @@ function measure(layout) {
       const style=getComputedStyle(cell)
       return {...box(cell),text:cell.innerText,bold:cell.tagName==='TH'||Number(style.fontWeight)>550,
         color:color(style.color),size:parseFloat(style.fontSize)/layout.offsetWidth,
+        strike:row.hasAttribute('data-pptango-strike') || style.textDecorationLine.includes('line-through'),
         fill:color(style.backgroundColor)||color(getComputedStyle(row).backgroundColor)||color(base.backgroundColor)||'FFFFFF'}
     }))
     if (!rows.length || !rows[0].length || rows.some(row=>row.length!==rows[0].length)) throw Error('Expected rectangular table')

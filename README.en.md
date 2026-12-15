@@ -10,6 +10,8 @@ PPTango (PPT拍档) is a Codex skill for building presentations with CSS layouts
 
 Try [an AI agent reconciling sales](https://champppppppp.github.io/PPTango/slides/), [a raindrop crossing a city](https://champppppppp.github.io/PPTango/rain/), or [a concept timer launch](https://champppppppp.github.io/PPTango/focus/). Each story includes source, a reproduction prompt and two PPTX downloads in the gallery. Use the arrow keys in [presenter view](https://champppppppp.github.io/PPTango/slides/#/presenter/1) to see the current cue highlighted.
 
+[![Watch the agent find a duplicate order and reconcile the missing 80 yuan.](docs/audit.png)](https://champppppppp.github.io/PPTango/slides/)
+
 ## Animate the explanation
 
 ![The speaker points out a duplicate order. Both rows light up before the corrected total is revealed.](docs/pptango.gif)

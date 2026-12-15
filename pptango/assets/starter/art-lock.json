@@ -14,5 +14,21 @@
     "height": 1254,
     "sha256": "38b1c0f292691198b6a5f06d33b136d52f38ede7b71b18180c332bb34429cd0e",
     "edgePixels": 0
+  },
+  "audit-open": {
+    "source": "imagegen",
+    "digest": "09e01a6ccc161d182a2fdd90e14adeccf62de8e8cebf94294f455c6fd93d8b28",
+    "width": 1672,
+    "height": 941,
+    "sha256": "aa32b416a257e407757a0f77678089a3add006e81872284e08fb20584e2a4cc9",
+    "edgePixels": 5222
+  },
+  "audit-end": {
+    "source": "imagegen",
+    "digest": "d9d8edaca2ea2b622d3b22815b49f775c9fd61cd5e2fec8455822cc31df52761",
+    "width": 1672,
+    "height": 941,
+    "sha256": "5c4fe7bfe5aa1ca19697398160153a95558b372a8d897db18452ac1609eebc79",
+    "edgePixels": 5222
   }
 }

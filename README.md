@@ -10,9 +10,11 @@ PPTango 是一个 Codex 技能。用 CSS 设计版式，用 Vue 把案例做成�
 
 ## 先试讲，再看源码
 
+[![多出来的 80 元。点击播放 AI Agent 对账演示。](docs/audit.png)](https://champppppppp.github.io/PPTango/slides/)
+
 | 在线演示 | 试着按 → | 下载带逐步讲稿的 PPTX |
 | --- | --- | --- |
-| [多出来的 80 元](https://champppppppp.github.io/PPTango/slides/) | 高亮重复订单、检查伪代码、逐步汇总 | [图片版](https://champppppppp.github.io/PPTango/slides/show.pptx) · [可编辑版](https://champppppppp.github.io/PPTango/slides/edit.pptx) |
+| [多出来的 80 元](https://champppppppp.github.io/PPTango/slides/) | 划掉重复的 A102，看圆环从 6 行变成 5 笔，再按地区验算 | [图片版](https://champppppppp.github.io/PPTango/slides/show.pptx) · [可编辑版](https://champppppppp.github.io/PPTango/slides/edit.pptx) |
 | [一滴雨的城市旅行](https://champppppppp.github.io/PPTango/rain/) | 跟着雨滴从街区放大到土壤剖面 | [图片版](https://champppppppp.github.io/PPTango/rain/show.pptx) · [可编辑版](https://champppppppp.github.io/PPTango/rain/edit.pptx) |
 | [留白，给专注留一格](https://champppppppp.github.io/PPTango/focus/) | 转动虚构产品的矢量计时表盘 | [图片版](https://champppppppp.github.io/PPTango/focus/show.pptx) · [可编辑版](https://champppppppp.github.io/PPTango/focus/edit.pptx) |
 

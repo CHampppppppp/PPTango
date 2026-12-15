@@ -16,7 +16,7 @@ function addNative(slide,obj,width,height) {
   const box={x:obj.x*width,y:obj.y*height,w:obj.w*width,h:obj.h*height}
   if (obj.rows) {
     slide.addTable(obj.rows.map(row=>row.map(cell=>({
-      text:cell.text,options:{color:cell.color,fill:{color:cell.fill},bold:cell.bold,fontSize:cell.size*width*72}
+      text:cell.text,options:{color:cell.color,fill:{color:cell.fill},bold:cell.bold,strike:cell.strike?'sngStrike':undefined,fontSize:cell.size*width*72}
     }))),{...box,autoPage:false,fontFace:font,margin:[0,0.09,0,0.09],valign:'middle',
       rowH:obj.rows.map(row=>row[0].h*height),colW:obj.rows[0].map(cell=>cell.w*width),
       border:{type:'solid',pt:.45,color:'CCCBBD'}})
@@ -24,6 +24,24 @@ function addNative(slide,obj,width,height) {
     const {series,unit,max}=obj.chart
     if (!series.length || series.some(d=>!Number.isFinite(d[1])||d[1]<0 || d[1]>max) || !Number.isFinite(max) || max<=0)
       throw Error('AnimatedChart requires numeric data between zero and max')
+    const {stacks,colors}=obj.chart
+    if(stacks) {
+      if(!Array.isArray(colors) || !colors.length || colors.some(c=>!/^[0-9a-f]{6}$/i.test(c)) ||
+        !Array.isArray(stacks) || stacks.length!==series.length ||
+        stacks.some((row,i)=>!Array.isArray(row) || row.length!==colors.length ||
+          row.some(n=>!Number.isFinite(n)||n<0) || Math.abs(row.reduce((a,b)=>a+b,0)-series[i][1])>1e-6))
+        throw Error('Expected a nonnegative segment matrix with matching totals and one color per segment')
+      const labels=series.map(row=>row[0]).reverse()
+      const data=colors.map((color,j)=>({name:(unit||'Value')+' '+(j+1),labels,values:stacks.map(row=>row[j]).reverse()}))
+      slide.addChart('bar',data,{...box,barDir:'bar',barGrouping:'stacked',barOverlapPct:100,barGapWidthPct:96,
+        catAxisLabelFontFace:font,catAxisLabelFontSize:20,catAxisLabelFontBold:true,catAxisLabelColor:obj.ink,
+        chartColors:colors,showLegend:false,showValue:true,dataLabelPosition:'ctr',
+        dataLabelFormatCode:stacks.flat().every(Number.isInteger)?'0;-0;;':'0.##;-0.##;;',
+        dataLabelColor:'201006',dataLabelFormatBold:true,dataLabelFormatFontSize:16,
+        valAxisHidden:true,valAxisMaxVal:max,valAxisMinVal:0,catAxisLineShow:false,
+        valGridLine:{style:'none'},catAxisLabelPos:'low',showBorder:false})
+      return
+    }
     const data=[...series].reverse()
     slide.addChart('bar',[{name:unit||'Value',labels:data.map(d=>d[0]),values:data.map(d=>d[1])}],{
       ...box,barDir:'bar',catAxisLabelFontFace:font,catAxisLabelFontSize:16,catAxisLabelColor:obj.ink,

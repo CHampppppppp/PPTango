@@ -5,109 +5,79 @@ aspectRatio: 16/9
 fonts:
   provider: none
 transition: none
-class: story agent
+class: story premiere
 title: '多出来的 80 元'
 clicks: 1
 ---
 
-<div class="kicker">01　/　AI Agent 的工作方式</div>
-
-<div class="hero"><h1>多出来的<br>80 元</h1><p>三张销售表，两个合计。<br>让 AI Agent 帮我们查一次账。</p></div>
-
-<LayeredScene :step="$clicks" :layers="[{src:'art/agent.png',alt:'小机器人拿放大镜核对订单'},{from:1,text:'680 元，还是 600 元？',x:0,y:80,w:90}]" />
-
-<div class="tagline">教学示例　·　按 → 逐步查看</div>
+<AuditShow :scene="1" :step="$clicks" />
 
 <!--
-财务和门店的数字对不上。我们把同一批订单交给一个可以读取文件、执行代码的助手。
+快打烊了，三张销售表已经收齐。店长发来一句话，今天的账，多了八十块。到底是哪一笔？（停一下）
 
-[click] 一个答案是六百八十元，一个是六百元。先别选，看看它需要哪些证据。
+[click] 三张表的数字加起来是六百八十元，收款记录却只有六百元。我们让能读文件、运行代码的 AI Agent 从原始订单里找证据。
 -->
 
 ---
-class: story agent
-title: '三张表里，有几笔生意？'
+class: story premiere
+title: '六行记录，几笔生意？'
 clicks: 2
 ---
 
-<div class="kicker">02　/　先查证据</div>
-
-# 三张表里，有几笔生意？
-
-<DataFilter :step="$clicks" :headers="['来源','订单号','地区','金额 / 元']" :rows="[['东店','A101','华东',120],['东店','A102','华东',80],['南店','A102','华东',80],['南店','A103','华南',200],['补录','A104','华南',150],['补录','A105','华东',50]]" :key-column="1" :value-column="3" />
-
-<div class="tagline">本例约定同一订单号只计一次，重复行的地区与金额一致。</div>
+<AuditShow :scene="2" :step="$clicks" />
 
 <!--
-三份表拼在一起有六行。按行相加是六百八十元。请找找哪里可疑。
+这是三张表拼在一起的六条记录。先别看合计，扫一眼左边的订单号。你能比助手先找到问题吗？（留两秒）
 
-[click] 订单 A102 同时出现在东店和南店的文件里。编号、地区和金额一致。
+[click] 看这里。东店一条，南店又一条。订单号都是 A102，地区和金额也完全一样。它们是同一笔生意。
 
-[click] 按这次约定，每个订单号只计一次，留下五笔。差的八十元正好是一笔 A102。
+[click] 这家店约定，订单号全店唯一。第二条 A102 留作证据，不再计入。六百八十减掉八十，正好是六百。
 -->
 
 ---
-class: story agent
-title: '让助手把判断变成可检查的动作'
+class: story premiere
+title: '让 Agent 动手算'
 clicks: 2
 ---
 
-<div class="kicker">03　/　从观察到行动</div>
-
-# 让助手把判断变成可检查的动作
-
-<CodeWalkthrough :step="$clicks" :lines="[['rows = read_all(files)','先读取三份原始表'],['orders = unique(rows, key=&quot;id&quot;)','按订单号去重'],['totals = sum_by(orders, &quot;region&quot;)','按地区汇总']]" />
-
-<div class="tagline">教学伪代码　·　示意工具调用顺序</div>
+<AuditShow :scene="3" :step="$clicks" />
 
 <!--
-这里是教学伪代码。助手先调用工具读表，保留每笔订单的来源。
+刚才我们用眼睛找。换成几万行表，助手怎么做？屏幕上是教学伪代码。第一步，读进三张表，保留来源。一段弧代表一行记录。
 
-[click] 接着执行去重。如果同一订单有不同金额，就应当停下核对。
+[click] 接下来，让工具按订单号去重。两个八十合成一笔，六行变成五笔。这里已经核过金额和地区。遇到同号不同金额时，先停下来核对。
 
-[click] 最后按地区相加。拿到汇总之后，我们还要独立核算。
+[click] 最后，按地区汇总。五笔订单分成两组。现在先把代码放到一边，直接拿原单验算。
 -->
 
 ---
-class: story agent
-title: '两个地区能否加回总数？'
+class: story premiere
+title: '换个算法，再核一次。'
 clicks: 2
 ---
 
-<div class="kicker">04　/　独立复核</div>
-
-# 两个地区能否加回总数？
-
-<AnimatedChart :step="$clicks" :series="[['华东',250],['华南',350],['合计',600]]" unit="元" :max="600" />
-
-<div class="tagline">示例订单　·　合计为两地区之和</div>
+<AuditShow :scene="4" :step="$clicks" />
 
 <!--
-华东有三笔，一百二十、八十和五十，加起来二百五十元。
+从五张原单出发，先看华东。一百二十，加八十，再加五十，一共二百五十元。那笔八十只出现了一次。
 
-[click] 华南的两笔是二百和一百五十元，合计三百五十元。
+[click] 华南只有两笔，一笔两百，一笔一百五。两笔加起来，三百五十元。
 
-[click] 两边相加是六百元，和去重结果一致。多出的八十元找到了。
+[click] 把两段接起来，二百五十加三百五十，合计六百元。和刚才做减法的结果一致，也与收款记录相符。
 -->
 
 ---
-class: story agent
-title: '一个可以复核的答案'
+class: story premiere
+title: '600 元，每一笔都能复算。'
 clicks: 2
 ---
 
-<div class="kicker">05　/　回到问题</div>
-
-# 一个可以复核的答案
-
-<FlowPipeline :step="$clicks" :nodes="[['观察','找出两条 A102'],['行动','按约定保留一笔'],['验证','对照两个地区的金额']]" />
-
-<div class="tagline">600 元　·　五笔唯一订单</div>
+<AuditShow :scene="5" :step="$clicks" />
 
 <!--
-这次助手先在现场材料里找到了重复记录。
+回到店长的问题。多出来的八十元在哪儿？同一笔 A102，在两张表里各出现了一次。
 
-[click] 然后它借助工具执行了明确的规则。
+[click] 所以，六行记录只算五笔订单。助手把规则和处理过的那一行都留了下来。
 
-[click] 最后它交出可以复算的结果。下次让 Agent 查账，记得同时要原始证据、处理规则和核对结果。
+[click] 五笔合计，六百元。下次让 Agent 查账，要它把原单、处理规则和验算过程一起交回来。这样，接手的人也能把每一笔算清楚。
 -->
