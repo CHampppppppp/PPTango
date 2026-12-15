@@ -1,14 +1,28 @@
-# PPTango · 讲到哪，动到哪
+# PPTango · PPT拍档
 
-**给 Codex 用的中文演讲制作技能。** PPTango 把讲稿、动画和每一次点击编排在一起。你控制讲述节奏，用 Slidev 现场演示，也可以导出带备注的 PowerPoint。
+**用网页前端讲故事，原生支持导出 PPTX。**
+
+PPTango 是一个 Codex 技能。用 CSS 设计版式，用 Vue 把案例做成可交互的场景，再用 Slidev 把动画、讲稿和每一次点击编排在一起。在浏览器里试讲，定稿后直接导出带备注的 PowerPoint。
 
 [English](README.en.md) · [制作流程](pptango/workflow.png) · [技能源码](pptango/SKILL.md) · [交互示例](pptango/references/workspace-demo.md)
 
+## 动画驱动讲解，讲到哪，动到哪
+
 ![上方是讲稿节选。讲到重复订单时，画面高亮两条 A102，随后演示去重并揭晓合计 600 元。](docs/pptango.gif)
 
-**试着这样讲** “先别急着加总。订单 A102 出现了两次。” 按一下方向键，两条重复记录就会同时亮起。等观众看清了，再往下讲去重和汇总。你也可以点左侧文件，直接跳到听众问的那一步。
+“先别急着加总。订单 A102 出现了两次。” 按一下方向键，两条重复记录就会同时亮起。等观众看清了，再往下讲去重和汇总。你也可以点左侧文件，直接跳到听众问的那一步。
 
 动图取自仓库里的 [Slidev 示例](pptango/assets/workspace-demo/)，节选了八步中的五步。顶部字幕是为预览添加的讲稿摘要。现场由讲者按键或点击推进，无需麦克风。
+
+## 自动配图与可视化 · auto-image-gen
+
+讲模型训练时，先让观众看到一叠数据。再点一下，机器人转动齿轮。最后出现评测表，让观众看到该如何验证结果。
+
+PPTango 会根据讲稿规划构图，调用当前环境可用的图像生成工具制作插画，再用前端控制各层的出现时机。文字、数字和关系线单独排版，改数据时可以保留插画。[查看图像工作流](pptango/references/images.md)
+
+![纸艺插画展示数据、训练和验证三个环节，右侧分数为示意数据。](pptango/assets/reference/process.png)
+
+*原演讲的阶段画面。图中分数为示意数据，仅用于展示构图。*
 
 ## 在 Codex 里试用
 
@@ -28,7 +42,7 @@ npx skills add CHampppppppp/PPTango --skill pptango -a codex -p
 
 确认大纲后，PPTango 会指导 Codex 搭建或修改 Slidev 项目。你可以在浏览器里试讲、改源码，再决定如何交付。插画生成、浏览器检查和文件导出需要运行环境提供对应工具。
 
-## 选择交付方式
+## 从网页原生导出 PPTX
 
 | 使用场景 | 交付形式 | 保留的内容 |
 | --- | --- | --- |
@@ -36,7 +50,18 @@ npx skills add CHampppppppp/PPTango --skill pptango -a codex -p
 | 换电脑放映，优先保持原貌 | 图片式 PPTX | 每一步的完整画面和备注，页内文字随图片保存 |
 | 交给同事在 WPS 或 PowerPoint 修改 | 可编辑 PPTX | 用原生文字、形状、表格等还原各步画面，复杂插画等仍以图片保留 |
 
-两种 PPTX 都用翻页重现分步讲解。一页有初始画面和七次有效点击，导出后就是八页。连续运动和网页交互留在 Slidev 里。仓库提供[导出方法](pptango/references/editable-export.md)和[验收清单](pptango/references/quality.md)，具体导出由 Codex 在演示项目中实现。
+两种 PPTX 都用翻页重现分步讲解。一页有初始画面和七次有效点击，导出后就是八页。连续运动和网页交互留在 Slidev 里。
+
+在支持这两种格式的 Slidev 项目里，安装好 [Playwright 导出依赖](https://sli.dev/guide/exporting)后，按用途选择一条命令。
+
+```sh
+npx slidev export slides.md --format pptx --with-clicks --wait 500 --output show.pptx
+npx slidev export slides.md --format pptx-editable --with-clicks --wait 500 --output edit.pptx
+```
+
+用 Slidev 53.2.1 实测本仓库示例，两种格式都导出 8 页。图片版有 8 张不同的画面，可编辑版每页都有原生文本。直接导出时，每个阶段会带上源页的完整备注。要让每一页只显示当下的讲稿，需要再按点击标记拆分备注。
+
+复杂的网页元素可能保留为图片。交付前检查导出日志、逐页备注和需要修改的对象。详见[可编辑导出](pptango/references/editable-export.md)和[验收清单](pptango/references/quality.md)。
 
 ## 拆开看一个例子
 
