@@ -4,11 +4,9 @@
 
 ## 怎么用
 
-安装 Git 和 Node.js 22.22+ 后，在项目目录运行
+告诉codex
 
-```sh
-npx skills add CHampppppppp/PPTango --skill pptango -a codex -p
-```
+> 帮我在这台电脑上安装这个skill：https://github.com/CHampppppppp/PPTango
 
 新开一个 Codex 会话，输入
 
